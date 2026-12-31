@@ -36,3 +36,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+
+  - package-ecosystem: rust-toolchain
+    directory: /
+    commit-message:
+      prefix: "build: "
+    schedule:
+      interval: weekly
