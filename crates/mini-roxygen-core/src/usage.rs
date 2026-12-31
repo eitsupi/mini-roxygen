@@ -193,11 +193,10 @@ fn format_candidate(candidate: String, has_formals: bool) -> String {
     if !needs_format {
         return candidate;
     }
-    let style = FormatStyle {
-        line_width: 80,
-        indent_width: 2,
-        line_ending: LineEnding::Lf,
-    };
+    let style = FormatStyle::default()
+        .with_line_width(80)
+        .with_indent_width(2)
+        .with_line_ending(LineEnding::Lf);
     match format_with_style(&candidate, style) {
         Ok(formatted) => formatted.trim_end_matches('\n').to_owned(),
         Err(_) => candidate,
