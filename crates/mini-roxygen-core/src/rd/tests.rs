@@ -213,7 +213,7 @@ shape <- function(x) x
     for node in generated.document.nodes() {
         tagged_nodes(node, &RdTag::Section, &mut sections);
     }
-    let section = sections.as_slice().first().expect("named section");
+    let section = sections.first().expect("named section");
     assert_eq!(section.children().len(), 2);
     assert!(
         section
