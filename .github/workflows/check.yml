@@ -9,6 +9,7 @@ on:
       - crates/**
       - tests/**
       - Cargo.*
+      - rust-toolchain.toml
       - deny.toml
       - "!**/*.md"
   push:
@@ -19,6 +20,7 @@ on:
       - crates/**
       - tests/**
       - Cargo.*
+      - rust-toolchain.toml
       - deny.toml
       - "!**/*.md"
   workflow_dispatch:
@@ -44,8 +46,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Rust stable
-        run: rustup toolchain install stable --profile minimal --component rustfmt
       - name: Check formatting
         run: cargo fmt --all --check
 
@@ -64,8 +64,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Rust stable
-        run: rustup toolchain install stable --profile minimal --component clippy
       - name: Cache Rust
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run Clippy
@@ -87,8 +85,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Rust stable
-        run: rustup toolchain install stable --profile minimal
       - name: Cache Rust
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run tests
@@ -162,8 +158,6 @@ jobs:
           paths="$(Rscript --vanilla -e 'cat(paste(.libPaths(), collapse = .Platform[["path.sep"]]))')"
           test -n "$paths"
           echo "paths=$paths" >> "$GITHUB_OUTPUT"
-      - name: Set up Rust stable
-        run: rustup toolchain install stable --profile minimal
       - name: Cache Rust
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run required R oracles
@@ -183,8 +177,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Rust stable
-        run: rustup toolchain install stable --profile minimal
       - name: Cache Rust
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Build documentation
